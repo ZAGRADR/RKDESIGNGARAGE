@@ -37,8 +37,10 @@ Masonry layout so each work keeps its own proportions. Mobile checked at 390 px:
 - `CONTACT_EMAIL` is blank since 2026-12-17: the owner asked to remove the email "for now". No page shows an email
   address or mailto link (header Inquire button, footer address, gallery "Inquire about this piece", home contact
   section and "Get in touch" button are all off). Setting `CONTACT_EMAIL` and rebuilding brings them all back.
-- Nothing has been committed or pushed to GitHub yet. GitHub Pages is not enabled yet
-  (Settings > Pages > Deploy from branch > main / root).
+- Live since 2026-12-17 at https://zagradr.github.io/RKDESIGNGARAGE/ (GitHub Pages, deploy from branch main / root).
+  All pages and all 474 images were checked on the live site. Git is installed (`C:\Program Files\Git\cmd\git.exe`);
+  commits use the GitHub noreply address, never the owner's real email. Pushing = commit, then `git push`; Pages
+  redeploys by itself in 1-2 minutes.
 
 ## Changes made since (2026-12-15), without Python
 - Images: 474 of 475 downloaded. `2016/01/image28.jpeg` (3D cutting board build) is gone from the old site and its
@@ -58,10 +60,10 @@ Masonry layout so each work keeps its own proportions. Mobile checked at 390 px:
 - `index.html`, `other.html`, `woodworking.html`, `yard.html`, `workshop.html` and `3d-design.html` were edited by hand to match; a rebuild with `build.py` gives the same result.
 
 ## Open items
-1. Confirm all 475 images downloaded; look at every page with real photos (broken images, odd crops, empty captions).
+1. Look at every page with real photos for odd crops or empty captions (no broken images remain).
 2. Install Python (or have Claude Code do the page edits another way) so `python tools/build.py` can regenerate pages.
    Whenever `content.py` changes, pages must be rebuilt.
-3. Commit and push, then enable GitHub Pages. If keeping rkdesigngarage.com, add a `CNAME` file and update `SITE_URL`.
+3. Done: pushed and GitHub Pages enabled. If keeping rkdesigngarage.com, add a `CNAME` file and update `SITE_URL`.
 4. The old site is a WordPress.com blog; keep it online until the images are confirmed copied.
 
 ## Deliberately not migrated
