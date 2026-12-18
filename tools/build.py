@@ -9,6 +9,7 @@ If tools/dimensions.json exists (created by download_images.py) the images get
 width/height attributes so the page does not jump while photos load.
 """
 import datetime
+import hashlib
 import html
 import json
 import os
@@ -49,6 +50,13 @@ FULLMAP = _load("fullmap.json")      # original path -> saved path (opaque PNGs 
 # ----------------------------------------------------------------------------
 # helpers
 # ----------------------------------------------------------------------------
+def asset_url(rel):
+    """Link to a CSS/JS file with a version number taken from its contents (first 8 characters of its
+    MD5 hash). The number changes whenever the file changes, so browsers fetch the new copy at once
+    instead of reusing a saved old one."""
+    return f"{rel}?v={hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]}"
+
+
 def thumb_path(p):
     # thumbnails keep the original file extension, so the PowerShell and Python
     # downloaders both produce files that match the names the pages use
@@ -206,7 +214,7 @@ def footer():
   </figure>
   <button class="lb-btn lb-next" aria-label="Next image">›</button>
 </dialog>
-<script src="assets/js/site.js" defer></script>"""
+<script src="{asset_url('assets/js/site.js')}" defer></script>"""
 
 
 def page(slug, title, body, active, description=None, og_image=None):
@@ -230,7 +238,7 @@ def page(slug, title, body, active, description=None, og_image=None):
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="{FAVICON}">
 {FONTS}
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="{asset_url('assets/css/style.css')}">
 </head>
 <body>
 {header(active)}
