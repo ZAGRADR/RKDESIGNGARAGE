@@ -520,35 +520,55 @@ def home_page():
 # news
 # ----------------------------------------------------------------------------
 def news_page():
-    intro = "".join(f"<p>{esc(t)}</p>" for t in C.NEWS_INTRO)
-    events = []
-    for path, title, text in C.NEWS_EVENTS:
-        events.append(f"""
+    """Newest first, grouped by year. A clickable index of every post sits at the top; each post has
+    its date in a side column and its photos in a carousel, so long posts don't make the page long."""
+    events = "".join(f"""
 <li class="event">
   <a class="shot" href="{url(full_path(path))}" data-lb data-caption="{esc(title)}">{img_tag(path, title)}</a>
-  <div><h3>{esc(title)}</h3><p>{esc(text)}</p></div>
-</li>""")
-    posts = []
-    for post in C.NEWS_POSTS:
-        paras = "".join(f"<p>{esc(t)}</p>" for t in post["text"])
-        figs = "".join(simple_figure(p, c, post["title"]) for p, c in post["images"])
-        posts.append(f"""
-<article class="block post" id="{post['id']}">
-  <p class="date">{esc(post['date'])}</p>
-  <h2>{esc(post['title'])}</h2>
-  <div class="prose">{paras}</div>
-  <ul class="wall">{figs}</ul>
+  <h4>{esc(title)}</h4><p>{esc(text)}</p>
+</li>""" for path, title, text in C.NEWS_EVENTS)
+    # the "End of the year edition" (intro text plus the list of shows) is a post like the others
+    posts = [{"id": "end-of-year-2023", "date": C.NEWS_DATE, "title": "End of the year edition",
+              "text": C.NEWS_INTRO, "images": [], "extra": f'<ul class="events">{events}\n</ul>'}]
+    posts += C.NEWS_POSTS
+
+    def when(p):
+        return datetime.datetime.strptime(p["date"], "%B %d, %Y").date()
+
+    posts.sort(key=when, reverse=True)   # newest first; posts on the same day keep their order
+
+    years, index = {}, []
+    for p in posts:
+        years.setdefault(when(p).year, []).append(p)
+    parts = []
+    for year in sorted(years, reverse=True):
+        links = "".join(f'<li><a href="#{p["id"]}"><span>{when(p):%b} {when(p).day}</span> {esc(p["title"])}</a></li>'
+                        for p in years[year])
+        index.append(f'<div><h2><a href="#y{year}">{year}</a></h2><ul>{links}</ul></div>')
+        arts = []
+        for p in years[year]:
+            paras = "".join(f"<p>{esc(t)}</p>" for t in p["text"])
+            figs = "".join(simple_figure(i, c, p["title"]) for i, c in p["images"])
+            cls = "carousel" if len(p["images"]) > 1 else "wall single"
+            photos = f'<ul class="{cls}">{figs}</ul>' if figs else ""
+            arts.append(f"""
+<article class="post" id="{p['id']}">
+  <p class="date"><time datetime="{when(p).isoformat()}">{esc(p['date'])}</time></p>
+  <div class="post-body">
+    <h3>{esc(p['title'])}</h3>
+    {f'<div class="prose">{paras}</div>' if paras else ''}{p.get('extra', '')}
+    {photos}
+  </div>
 </article>""")
+        parts.append(f'\n<section class="news-year" id="y{year}">\n<h2 class="year">{year}</h2>{"".join(arts)}\n</section>')
     body = f"""
 <div class="wrap">
   <div class="page-head">
     <h1>Shop news</h1>
-    <h2 class="sub">End of the year edition</h2>
-    <div class="prose lead">{intro}</div>
+    <div class="prose lead"><p>Art shows, new paintings and workshop updates, newest first.</p></div>
+    <nav class="news-index" aria-label="All posts">{''.join(index)}</nav>
   </div>
-  <ul class="events">{''.join(events)}</ul>
-  <h2 class="divider">Earlier posts</h2>
-  {''.join(posts)}
+  {''.join(parts)}
 </div>"""
     return page("news.html", "Shop news", body, "news.html",
                 "Art shows, new paintings and workshop updates.", full_path(C.NEWS_EVENTS[3][0]))

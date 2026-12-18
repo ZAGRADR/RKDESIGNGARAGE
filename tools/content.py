@@ -860,6 +860,8 @@ OTHER = {
 # ----------------------------------------------------------------------------
 # SHOP NEWS
 # ----------------------------------------------------------------------------
+NEWS_DATE = "November 27, 2023"   # date of the "End of the year edition" post on the old site
+
 NEWS_INTRO = [
     "After a long time, I finally started updating the website. The most significant change is "
     "the gallery, which now shows what I was working on, broken down by year. All pages got some "
@@ -889,6 +891,14 @@ NEWS_EVENTS = [
 ]
 
 NEWS_POSTS = [
+    {
+        "id": "coming-soon-2026-12", "date": "December 17, 2026", "title": "New 2024 and 2025 art coming soon!",
+        "text": [
+            "I have been busy in the studio and the shop. New paintings, collages, mixed media pieces and "
+            "woodworking projects from 2024 and 2025 are on their way to the website. Check back soon!",
+        ],
+        "images": [],
+    },
     {
         "id": "new-paintings-2023-03", "date": "March 19, 2023", "title": "New paintings",
         "text": [],
