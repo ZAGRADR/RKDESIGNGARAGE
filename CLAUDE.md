@@ -37,7 +37,9 @@ Masonry layout so each work keeps its own proportions. Mobile checked at 390 px:
 - `CONTACT_EMAIL` is blank since 2026-12-17: the owner asked to remove the email "for now". No page shows an email
   address or mailto link (header Inquire button, footer address, gallery "Inquire about this piece", home contact
   section and "Get in touch" button are all off). Setting `CONTACT_EMAIL` and rebuilding brings them all back.
-- Live since 2026-12-17 at https://zagradr.github.io/RKDESIGNGARAGE/ (GitHub Pages, deploy from branch main / root).
+- Live since 2026-12-17 on GitHub Pages (deploy from branch main / root), at https://rkdesigngarage.com/ since the
+  owner added the `CNAME` file and DNS records the same day. `SITE_URL` was switched to it; the github.io address forwards.
+  The domain is registered through WordPress.com (renews 2027-02-24); the WordPress plan can be cancelled, keep the domain.
   All pages and all 474 images were checked on the live site. Git is installed (`C:\Program Files\Git\cmd\git.exe`);
   commits use the GitHub noreply address, never the owner's real email. Pushing = commit, then `git push`; Pages
   redeploys by itself in 1-2 minutes.
@@ -67,7 +69,8 @@ Masonry layout so each work keeps its own proportions. Mobile checked at 390 px:
 1. Look at every page with real photos for odd crops or empty captions (no broken images remain).
 2. Install Python (or have Claude Code do the page edits another way) so `python tools/build.py` can regenerate pages.
    Whenever `content.py` changes, pages must be rebuilt.
-3. Done: pushed and GitHub Pages enabled. If keeping rkdesigngarage.com, add a `CNAME` file and update `SITE_URL`.
+3. Done: pushed, GitHub Pages enabled, rkdesigngarage.com connected. Owner still needs to tick "Enforce HTTPS"
+   (Settings > Pages) so http:// redirects to https://.
 4. The old site is a WordPress.com blog; keep it online until the images are confirmed copied.
 
 ## Deliberately not migrated

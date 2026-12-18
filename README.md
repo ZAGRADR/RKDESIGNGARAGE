@@ -42,13 +42,14 @@ git push
 ```
 
 Then in GitHub: **Settings → Pages → Build and deployment → Deploy from a branch → `main` / `/ (root)`**.
-The site will appear at https://zagradr.github.io/RKDESIGNGARAGE/
+The site is live at https://rkdesigngarage.com/ (the old address, https://zagradr.github.io/RKDESIGNGARAGE/,
+forwards there).
 
-### Using your own domain (optional)
+### Custom domain
 
-To keep rkdesigngarage.com, add a file named `CNAME` in the repo root containing `rkdesigngarage.com`,
-point the domain's DNS at GitHub Pages (see GitHub's custom domain docs), then change `SITE_URL` in
-`tools/content.py` and run `python tools/build.py`.
+rkdesigngarage.com is set up: the `CNAME` file in the repo root holds the domain, its DNS points at GitHub
+Pages, and `SITE_URL` in `tools/content.py` is `https://rkdesigngarage.com/`. If the domain ever changes,
+update all three and run `python tools/build.py`.
 
 ## Making changes
 

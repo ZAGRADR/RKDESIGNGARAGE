@@ -12,7 +12,7 @@ the right list below in the form  path|caption  and run `python tools/build.py`.
 # Site settings -- edit these
 # ----------------------------------------------------------------------------
 SITE_NAME = "RK Design Garage"
-SITE_URL = "https://zagradr.github.io/RKDESIGNGARAGE/"   # change if you add a custom domain
+SITE_URL = "https://rkdesigngarage.com/"   # custom domain (see the CNAME file); was https://zagradr.github.io/RKDESIGNGARAGE/
 CONTACT_EMAIL = ""   # turned off for now (2026-12-17); put an email address here to bring back the Inquire buttons and contact section
 SITE_TAGLINE = "Paintings, prints and handmade things"
 SITE_DESCRIPTION = (
